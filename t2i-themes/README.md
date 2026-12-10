@@ -10,6 +10,10 @@
 | `starrail` | 星穹铁道 / 帕姆 |
 | `zzz` | 绝区零 / 伊埃斯 |
 | `rio` | 蔚蓝档案 / 调月莉音 |
+| `deepseek-maid` | DeepSeek 鲸鱼娘 / 潮汐茶房 |
+| `gpt-dragon` | GPT 白龙娘 / 白龙制图室 |
+| `claude-lady` | Claude 大小姐 / 橘园藏书室 |
+| `gemini-cat` | Gemini 星猫 / 双星观测台 |
 
 **发给其他 agent：[主题编写说明](../docs/T2I_THEME_AUTHORING.md)**。能正常渲染即可，不强制采用现有设计。
 

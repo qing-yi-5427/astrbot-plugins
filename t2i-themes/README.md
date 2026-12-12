@@ -1,22 +1,26 @@
-# 可同步的 T2I 主题
+# 可同步的文转图主题
 
-每个子目录是一套主题。`theme.typ` 必需，`theme.json`、头像和 `assets/` 可选。插件自动发现目录，不维护手写索引。
+每个子目录是一套主题，插件会自动发现。每套手机阅读版共用一幅新绘的横幅，短回复使用紧凑页头。群分析使用相同的角色插画与主题色，单独排版统计、活跃时段和各节内容。四套 AI 主题只显示品牌名称。页脚的模型名来自当前回复。
 
-| ID | 主题 |
-|---|---|
-| `codex` | Amadeus / Codex 经典 |
-| `miku` | 初音未来 |
-| `genshin` | 原神 / 派蒙 |
-| `starrail` | 星穹铁道 / 帕姆 |
-| `zzz` | 绝区零 / 伊埃斯 |
-| `rio` | 蔚蓝档案 / 调月莉音 |
-| `deepseek-maid` | DeepSeek 鲸鱼娘 / 潮汐茶房 |
-| `gpt-dragon` | GPT 白龙娘 / 白龙制图室 |
-| `claude-lady` | Claude 大小姐 / 橘园藏书室 |
-| `gemini-cat` | Gemini 星猫 / 双星观测台 |
+| 主题 ID | 显示名称 | 样图 |
+|---|---|---|
+| `genshin` | 原神 · 派蒙 | [聊天卡](genshin/preview.png) · [群分析](genshin/report.webp) |
+| `zzz` | 绝区零 · 伊埃斯 | [聊天卡](zzz/preview.png) · [群分析](zzz/report.webp) |
+| `starrail` | 崩坏：星穹铁道 · 帕姆 | [聊天卡](starrail/preview.png) · [群分析](starrail/report.webp) |
+| `deepseek-maid` | DeepSeek | [聊天卡](deepseek-maid/preview.png) · [群分析](deepseek-maid/report.webp) |
+| `claude-lady` | Claude | [聊天卡](claude-lady/preview.png) · [群分析](claude-lady/report.webp) |
+| `gpt-dragon` | GPT | [聊天卡](gpt-dragon/preview.png) · [群分析](gpt-dragon/report.webp) |
+| `gemini-cat` | Gemini | [聊天卡](gemini-cat/preview.png) · [群分析](gemini-cat/report.webp) |
+| `codex` | Amadeus / Codex 经典 | [聊天卡](codex/preview.png) |
+| `miku` | 初音未来 | [聊天卡](miku/preview.png) |
+| `rio` | 蔚蓝档案 / 调月莉音 | [聊天卡](rio/preview.png) |
 
-**发给其他 agent：[主题编写说明](../docs/T2I_THEME_AUTHORING.md)**。能正常渲染即可，不强制采用现有设计。
+## 管理员使用
 
-启用插件 Git 同步后，默认读取本仓库 `main` 分支下的此目录；启动时和每 30 分钟在后台检查。`/t2i sync` 立即同步，`/t2i rollback` 回退；选择主题仍用 `/t2i use ID` 或 `/t2i global use ID`。
+在「图片与主题」插件中开启 Git 主题同步，默认读取本仓库 `main` 分支的 `t2i-themes` 目录。使用 `/t2i sync` 同步，`/t2i list` 列出主题，`/t2i use starrail` 切换当前会话，`/t2i global use deepseek-maid` 切换全局。切换主题不会改变人格或模型。
 
-同步先读取同一 commit 并校验 Git blob，再在本地服务试渲染，全部通过后原子替换缓存。普通回复只读本地缓存，不访问 GitHub。插件需要 `astrbot_plugin_t2i_style` v1.2.0，服务需要 [astrbot-t2i-lite](https://github.com/qing-yi-5427/astrbot-t2i-lite) 2.1.0+。
+插件校验 Git 数据和每套主题的试渲染结果，再替换本地缓存。管理员可用 `/t2i rollback` 回到上一份缓存。聊天期间不需要从 GitHub 下载素材。
+
+手机阅读版适配当前 astrbot-t2i-lite 服务的 Markdown 与结构化群分析输出。更新服务时建议同时检查聊天和群分析样图。保留自定义名称或自定义头像会使用弹性页头，恢复主题默认值后可见全景插画。
+
+[主题编写说明](../docs/T2I_THEME_AUTHORING.md) · [插画来源](ASSETS.md)

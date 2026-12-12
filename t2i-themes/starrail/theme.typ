@@ -1,79 +1,406 @@
-// Astral railway ticket-inspired theme. Original vector ornaments, not official UI.
-#let canvas = rgb("#dce1ed")
-#let paper = rgb("#faf9f5")
-#let soft = rgb("#f0eef4")
-#let ink = rgb("#293448")
-#let inksoft = rgb("#5a6276")
-#let muted = rgb("#6c6e80")
-#let linecolor = rgb("#d7d3dd")
-#let accent = rgb("#d1b67a")
-#let accentsoft = rgb("#f4ebd6")
-#let accentdeep = rgb("#806537")
-#let asidebg = rgb("#353247")
-#let asideink = rgb("#f6f0fc")
-#let asideaccent = rgb("#e4c999")
-#let asidelabel = rgb("#c6bdf1")
-#let quotebg = rgb("#edf0f8")
-#let quoteink = rgb("#4e5c7b")
-#let quoteline = rgb("#8799be")
-#let codebg = rgb("#1d2638")
-#let codehead = rgb("#35415a")
-#let codeink = rgb("#edf1fc")
-#let tableheadbg = rgb("#e8e6ee")
-#let brand = {{BRAND}}
-#let subtitle = {{SUBTITLE}}
-#let version = {{VERSION}}
-#let footer = {{FOOTER}}
-#let av = {{SHOW_AVATAR}}
-#let ft = {{SHOW_FOOTER}}
-#let name-size = if brand.len() > 28 { 14pt } else if brand.len() > 14 { 17pt } else { 21pt }
-#let cosmos = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 650 260'><g fill='none' stroke='#c9b27d'><ellipse cx='522' cy='124' rx='136' ry='74' transform='rotate(-23 522 124)' opacity='.42'/><ellipse cx='522' cy='124' rx='108' ry='96' transform='rotate(32 522 124)' opacity='.18'/><path d='M65 211L175 184L273 205L368 155L496 169L619 86' opacity='.28'/></g><g fill='#ddd1b2'><path d='M521 64l9 43 42 12-42 12-9 43-11-43-42-12 42-12z' opacity='.45'/><circle cx='65' cy='211' r='2'/><circle cx='175' cy='184' r='2'/><circle cx='273' cy='205' r='2'/><circle cx='368' cy='155' r='2'/><circle cx='496' cy='169' r='2'/><circle cx='619' cy='86' r='2'/><circle cx='71' cy='44' r='1.5'/><circle cx='202' cy='72' r='1'/><circle cx='369' cy='35' r='2'/><circle cx='601' cy='32' r='1.5'/></g><path d='M402 254L646 10' stroke='#a5b0d8' opacity='.16' stroke-width='24'/></svg>")
-#let emblem = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><g fill='none' stroke='#e1c891' stroke-width='2'><path d='M14 58V26L25 16H55L66 26V58Z'/><path d='M21 33H59V48H21ZM26 59L20 70M54 59L60 70M21 65H59'/><path d='M32 8L40 1L48 8'/><circle cx='27' cy='55' r='2' fill='#e1c891'/><circle cx='53' cy='55' r='2' fill='#e1c891'/></g></svg>")
-#let barcode = bytes("<svg xmlns='http://www.w3.org/2000/svg' width='150' height='24' viewBox='0 0 150 24'><g fill='#8c8399'><path d='M0 0h2v24H0zM5 0h1v24H5zM9 0h4v24H9zM16 0h2v24H16zM21 0h1v24H21zM25 0h5v24H25zM33 0h2v24H33zM39 0h3v24H39zM46 0h1v24H46zM50 0h3v24H50zM56 0h2v24H56zM62 0h5v24H62zM71 0h1v24H71zM76 0h3v24H76zM83 0h2v24H83zM89 0h1v24H89zM94 0h4v24H94zM102 0h2v24H102zM108 0h5v24H108zM117 0h1v24H117zM122 0h3v24H122zM129 0h2v24H129zM135 0h4v24H135zM143 0h1v24H143zM147 0h3v24H147z'/></g></svg>")
-#set page(width: 360pt, height: auto, margin: (x: 14pt, y: 17pt), fill: canvas)
-#set text(font: ("Source Han Sans SC", "Noto Color Emoji"), size: 12pt, weight: "regular", fill: ink, lang: "zh")
-#set par(leading: 0.74em, spacing: 0pt, first-line-indent: 0pt)
-#set block(spacing: 0pt)
-#block(width: 100%, fill: paper, radius: 8pt, stroke: 0.6pt + rgb("#bfc4d0"))[
-  #block(width: 100%, fill: gradient.linear(rgb("#1c2743"), rgb("#3b3353"), angle: 15deg), radius: (top: 8pt), inset: (x: 17pt, top: 9pt, bottom: 11pt))[
-    #place(top + left)[#image(cosmos, format: "svg", width: 100%, height: 84pt, fit: "cover")]
-    #grid(columns: (13pt, 1fr, auto), column-gutter: 6pt, align: horizon,
-      [#image(emblem, format: "svg", width: 13pt)],
-      [#text("ASTRAL EXPRESS", size: 7.4pt, weight: "bold", fill: rgb("#ead7ad"), tracking: 0.12em)],
-      [#box(stroke: 0.45pt + rgb("#9e8b73"), inset: (x: 5pt, y: 1pt), radius: 2pt)[#text("星穹列车", size: 6.5pt, fill: rgb("#ead7ad"))]],
-    )
-    #v(9pt)
-    #let identity = stack(dir: ttb, spacing: 6pt,
-      [#text("TRAILBLAZER / 开拓者档案", size: 6.7pt, fill: rgb("#cabaa0"), weight: "bold")],
-      [#text(brand, size: name-size, weight: "bold", fill: rgb("#f7f2e8"))],
-      ..if subtitle != "" { ([#text(subtitle, size: 7.3pt, fill: rgb("#c0c7df"))],) } else { () },
-    )
-    #if av {
-      grid(columns: (54pt, 1fr), column-gutter: 12pt, align: horizon,
-        [#box(width: 54pt, height: 62pt)[
-          #place(top + left, dx: 2pt, dy: 2pt)[#box(width: 50pt, height: 56pt, stroke: 1pt + rgb("#c5ae7c"), radius: 5pt, clip: true)[#image("avatar.webp", width: 50pt, height: 56pt, fit: "cover")]]
-        ]], identity,
-      )
-    } else { identity }
-  ]
-  // Perforated ticket edge; the barcode below is decorative, not a QR/data code.
-  #block(width: 100%, fill: rgb("#e9e5ec"), inset: (x: 15pt, y: 5pt))[
-    #place(left + horizon, dx: -20pt)[#circle(radius: 6pt, fill: canvas)]
-    #place(right + horizon, dx: 20pt)[#circle(radius: 6pt, fill: canvas)]
-    #grid(columns: (1fr, auto), align: horizon,
-      [#text("旅程记录 / JOURNEY NOTES", size: 7pt, weight: "bold", fill: rgb("#685b76"))],
-      [#text(version, size: 6.7pt, fill: muted)],
-    )
-  ]
-  #block(width: 100%, inset: (x: 20pt, top: 16pt, bottom: 20pt))[
-{{CONTENT}}
-  ]
-  #if ft [
-    #block(width: 100%, fill: soft, radius: (bottom: 8pt), inset: (x: 18pt, y: 11pt))[
-      #grid(columns: (1fr, 57pt), column-gutter: 8pt, align: horizon,
-        [#text(footer, size: 8pt, fill: muted)],
-        [#image(barcode, format: "svg", width: 57pt, height: 10pt)],
-      )
-    ]
-  ]
+// Mobile reading edition / starrail
+// Self-contained AstrBot theme for astrbot-t2i-lite. All visible text stays live.
+#let paper = rgb("#101D30")
+#let soft = rgb("#172840")
+#let ink = rgb("#EDF1F6")
+#let muted = rgb("#B0BED1")
+#let linecolor = rgb("#34465C")
+#let accent = rgb("#F0C783")
+#let accentdeep = rgb("#F5CF92")
+#let accentsoft = rgb("#2E3F54")
+#let asidebg = rgb("#263958")
+#let asideink = rgb("#FFF5DE")
+#let asideaccent = rgb("#FFE0A6")
+#let quotebg = rgb("#192D45")
+#let quoteink = rgb("#D9E6F8")
+#let quoteline = rgb("#DAB478")
+#let codebg = rgb("#091320")
+#let codehead = rgb("#233650")
+#let codeink = rgb("#E1EEFF")
+#let tableheadbg = rgb("#273D56")
+#let field = rgb("#08172A")
+#let titlecolor = rgb("#FFE3AC")
+#let glint = rgb("#F4C579")
+#let motif = rgb("#F5C887")
+#let inksoft = muted
+#let asidelabel = asideaccent
+#let canvas = paper
+#let curv = 4pt
+#let edition = "starrail"
+#let sans = ("Source Han Sans SC", "Noto Sans CJK SC", "Noto Color Emoji")
+#let mono = ("DejaVu Sans Mono", "Source Han Sans SC", "Noto Color Emoji")
+#let report-mode = footer.starts-with("群聊分析报告")
+#let stock-name = brand == "帕姆" and subtitle == "崩坏：星穹铁道"
+#let gutter = 26pt
+#set page(width:480pt,height:auto,margin:0pt,fill:paper)
+#set text(font:sans,size:21.3pt,fill:ink,lang:"zh",region:"CN",top-edge:0.86em,bottom-edge:-0.14em)
+#set par(leading:0.63em, spacing:0pt, justify:false, first-line-indent:0pt, linebreaks:"optimized")
+#let doc = [{{CONTENT}}]
+#let parts(node) = if node.func() == [].func() { node.children } else { (node,) }
+#let blocks(node) = parts(node).filter(it=>it.func()==block)
+#let flow = blocks(doc)
+#let small = not report-mode and flow.len()==1 and flow.first().above==8pt and repr(flow.first().body).len() < 145
+#let cuts(s,n:10)=s.clusters().chunks(n).map(q=>q.join()).join("\u{200b}")
+#let icon-check-dark = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#263958' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
+#let icon-check = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#101D30' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
+#let icon-divider = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22' width='150' height='22'><g fill='#F9CD85'><path d='M0 11 47 10 53 11 47 12ZM150 11l-47-1-6 1 6 1Z M75 0 78 8 88 11 78 14 75 22 72 14 62 11 72 8Z'/><path d='m55 11 4-4 4 4-4 4Zm32 0 4-4 4 4-4 4Z'/></g><path fill='none' stroke='#F9CD85' d='m65 11 10-8 10 8-10 8Z'/></svg>")
+#let icon-quotes = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28' width='32' height='28'><path fill='#DAB478' d='M14 1C4 4 0 11 0 18a7.3 7.3 0 1 0 7-7c.7-3.5 3-6 8-8ZM31 1C21 4 17 11 17 18a7.3 7.3 0 1 0 7-7c.7-3.5 3-6 8-8Z'/></svg>")
+#let icon-sign = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#F5C887' d='m20 0 3 15 14-6-11 11 11 11-14-6-3 15-3-15-14 6 11-11L3 9l14 6Z'/><path fill='#101D30' d='m20 13 4 7-4 7-4-7Z'/></svg>")
+#let icon-stamp = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#F4C579' d='m20 0 3 15 14-6-11 11 11 11-14-6-3 15-3-15-14 6 11-11L3 9l14 6Z'/><path fill='#08172A' d='m20 13 4 7-4 7-4-7Z'/></svg>")
+#let icon-voice = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><g stroke='#FFE0A6' stroke-linecap='round' stroke-width='2.7'><path d='M2 9V15M7 5V19M12 2V22M17 7V17M22 10V14'/></g></svg>")
+#let sign(s) = image(icon-sign,format:"svg",width:s)
+#let stamp(s) = image(icon-stamp,format:"svg",width:s)
+
+#let signature() = align(center)[
+  #image(icon-divider, width:145pt)
+  #v(7pt)
+  #text(size:41pt, tracking:0.16em, weight:700,fill:titlecolor)[#brand]
+  #v(13pt)
+  #text(size:16pt,tracking:0.07em,weight:550,fill:rgb("#ffdfac"))[#subtitle]
 ]
+#let left-offset = 17pt
+#let logo-width = 160pt
+
+// A full-width illustration, a lower short-reply cut, and a fluid custom header.
+#let mast() = context {
+  let wide = av and measure(image("avatar.webp",height:10pt)).width > 24pt
+  let art = if wide {
+    let ratio = measure(image("avatar.webp",height:85pt)).width
+    if calc.abs(ratio - 256pt) < 0.05pt {"assets/scene.webp"} else {"avatar.webp"}
+  } else {none}
+  if stock-name and wide and not small {
+    block(width:100%,height:145pt,clip:true,fill:field,spacing:0pt)[
+      #place(top+left,image(art,width:480pt,height:145pt,fit:"cover"))
+      #place(left+horizon,dx:left-offset,block(width:logo-width,signature()))
+    ]
+  } else if stock-name and wide {
+    block(width:100%,height:83pt,clip:true,fill:field,spacing:0pt)[
+      #place(top+right,image(art,width:285pt,height:83pt,fit:"cover"))
+      #place(top+left,block(width:303pt,height:83pt,fill:gradient.linear((field,0%),(field,65%),(rgb(field.to-hex()+"00"),100%),angle:0deg)))
+      #place(left+horizon,dx:gutter)[
+        #if subtitle=="" {
+          let script = edition=="claude"
+          box(baseline:12%,stamp(26pt))
+          h(10pt)
+          text(weight:if script {600} else {750}, size:if edition=="deepseek" {29pt} else if script {39pt} else {33pt}, font:if script {"Libertinus Serif"} else {sans}, style:if script {"italic"} else {"normal"}, fill:titlecolor,brand)
+        } else [
+          #box(baseline:12%)[#stamp(24pt)]#h(9pt)#text(weight:800,size:30pt,fill:titlecolor)[#brand]
+          #v(6pt)
+          #text(weight:600,size:15.5pt,fill:titlecolor,tracking:0.06em)[#subtitle]
+        ]
+      ]
+    ]
+  } else {
+    block(width:100%,spacing:0pt,fill:field,inset:(x:gutter,y:17pt))[
+      #grid(columns:(1fr, if av {85pt} else {46pt}),column-gutter:15pt,align:left+horizon,[
+        #text(size:if brand.clusters().len()>14 {22pt} else {30pt},weight:750,fill:titlecolor)[#cuts(brand)]
+        #if subtitle!="" { v(7pt); text(size:16pt,weight:550,fill:titlecolor,cuts(subtitle)) }
+      ],align(right,if av {
+        if wide { block(width:85pt,height:61pt,radius:curv,clip:true)[#place(right+horizon,image(art,height:61pt))] } else {
+          block(radius:curv+5pt,clip:true, image("avatar.webp",width:67pt,height:67pt,fit:"cover"))
+        }
+      } else { stamp(40pt) }))
+    ]
+  }
+}
+// Pull quotes preserve all nested content. Their ornament is separate from the live text.
+#let pull(body,nested)={
+  set text(size:if nested {18.5pt} else {20pt},fill:quoteink)
+  set par(leading:0.6em)
+  if nested {
+    block(width:100%,inset:(left:12pt,y:6pt),stroke:(left:2pt+quoteline),spacing:9pt,body)
+  } else {
+    block(width:100%,inset:(x:18pt,y:17pt),spacing:20pt,fill:quotebg,radius:5pt,stroke:0.9pt+rgb("#655943"))[
+      #place(left+horizon,dx:-24pt,circle(radius:5.5pt,fill:paper,stroke:none))
+      #place(right+horizon,dx:24pt,circle(radius:5.5pt,fill:paper,stroke:none))
+      #grid(columns:(19pt,1fr),column-gutter:11pt,image(icon-quotes,format:"svg",width:19pt),body)
+    ]
+  }
+}
+// Map the current renderer's structural blocks. Unrecognized nodes pass through.
+#let handle(it,depth:0,aside:false) = {
+  let a = it.above
+  let b = it.below
+  let el = it.body
+  let kind = el.func()
+  let label = if aside {asideaccent} else if depth>0 {quoteink} else {accentdeep}
+  let lower = depth>0 or aside
+  if b==8pt and a in (4pt,15pt,12pt) and el!=none {
+    let title = parts(el).last()
+    let body = if title.has("child") {title.child} else {title}
+    let first = a==4pt
+    let second = a==15pt
+    let size = if lower {1.07em} else if first {30.5pt} else if second {24.5pt} else {22pt}
+    block(width:100%,above:if first {26pt} else if second {30pt} else {22pt},below:if first {18pt} else {15pt})[
+      #set par(leading:0.43em)
+      #set text(size:size,weight:if first {800} else {700},tracking:if first {0.015em} else {0em})
+      #if second and not lower {
+        let head-color = if edition=="starrail" {accentdeep} else if edition=="claude" {titlecolor} else {ink}
+        let styled = text(fill:head-color,body)
+        if edition in ("starrail","genshin","gpt","claude") {
+          context {
+            let span = measure(styled).width
+            if span < 310pt and span>0pt {
+              grid(columns:(22pt,auto,1fr),column-gutter:10pt,align:horizon,sign(22pt),styled,
+                line(length:100%,stroke:0.9pt+linecolor))
+            } else {
+              grid(columns:(22pt,1fr),column-gutter:10pt,[#v(1.3pt)#sign(22pt)],styled)
+            }
+          }
+        } else {
+          grid(columns:(22pt,1fr),column-gutter:10pt,[#v(1.3pt)#sign(22pt)],styled)
+        }
+      } else if first and edition=="claude" and not lower {
+        align(center,text(fill:titlecolor,body))
+      } else if first and edition=="zzz" and not lower {
+        highlight(fill:field,top-edge:0.18em,bottom-edge:-0.13em,extent:1pt,body)
+      } else if not first and not lower {text(fill:label,body)} else {body}
+    ]
+  } else if a==b and a in (6pt,8pt) {
+    block(width:100%,spacing:if lower {16pt} else {22pt},el)
+  } else if a==7pt and b==7pt and blocks(el).len()>0 {
+    let entries=blocks(el)
+    block(width:100%,spacing:15pt)[
+      #for entry in entries {
+        let e=entry.body
+        if e.func()!=grid or e.children.len()!=2 { entry; continue }
+        let mk=e.children.first().body
+        let data=e.children.last().body
+        let bullet=mk.has("child") and mk.child==[•]
+        let task=mk.func()==box and mk.has("body") and mk.body.func()==image
+        let width=if bullet {21pt} else if task {29pt} else {32pt}
+        let marker=if bullet {
+          block(width:12pt, inset:(top:0.32em))[
+            #if edition in ("zzz","starrail","genshin","gpt") {
+              rotate(45deg,square(size:7.3pt,fill:label,radius:if edition=="zzz" {0pt} else {1pt}))
+            } else {circle(radius:4pt,fill:label)}
+          ]
+        } else if task {
+          let on=mk.body.alt=="已完成"
+          let bg=if on {label} else {none}
+          let stroke=if on {label} else if lower {label} else {muted}
+          block(width:19pt,height:19pt,radius:4pt,stroke:1.5pt+stroke,fill:bg)[
+            #if on {
+              place(center+horizon,image(if aside {icon-check-dark} else {icon-check},format:"svg",width:19pt))
+            }
+          ]
+        } else {mk}
+        block(width:100%,spacing:13pt,grid(columns:(width,1fr),marker,data))
+      }
+    ]
+  } else if a==b and a==10pt and el.has("child") and el.child.func()==table {
+    let src=el.child
+    let n=src.columns.len()
+    let sz=if n>=5 {15.5pt} else if n==4 {16.75pt} else {18.25pt}
+    let cells=src.children.map(cc=>{
+      let body=cc.body
+      if body.has("child") {body.child} else {body}
+    })
+    block(width:100%,spacing:16pt,radius:curv,clip:true,fill:soft,stroke:0.75pt+linecolor)[
+      #set text(size:sz, fill:ink)
+      #set par(leading:0.44em)
+      #table(columns:src.columns,stroke:(y:0.7pt+linecolor,x:none),inset:(x:if n>3 {6pt} else {10pt},y:10pt),align:left+horizon,
+        fill:(x,y)=>if y==0 {tableheadbg} else if calc.even(y){soft} else {paper},..cells)
+    ]
+  } else if kind==block and el.has("fill") and el.fill in (asidebg,quotebg) {
+    let personal=el.fill==asidebg
+    let main=parts(el.body).last()
+    let content=if main.has("child") {main.child} else {main}
+    let raw=blocks(content)
+    let body=if raw.len()>0 {
+      for node in raw {
+        if node.above==0pt and node.below in (6pt,8pt) {continue}
+        handle(node,depth:depth+1,aside:personal)
+      }
+    } else {content}
+    if personal {
+      block(width:100%,spacing:18pt,inset:(x:17pt,y:16pt),fill:asidebg,radius:curv)[
+        #set text(size:20pt,fill:asideink)
+        #set par(leading:0.61em)
+        #grid(columns:(18pt,1fr),column-gutter:10pt,[
+          #v(0.5pt)
+          #image(icon-voice,format:"svg",width:18pt)
+        ],body)
+      ]
+    } else {
+      pull(body,depth>0)
+    }
+  } else if kind==block and el.has("fill") and el.fill==codebg and blocks(el.body).len()==2 {
+    let pair=blocks(el.body)
+    let lang=pair.first().body.children.last().body.body.child
+    let rawcode=pair.last().body.child.text
+    block(width:100%,radius:curv,clip:true,spacing:17pt,fill:codebg)[
+      #block(width:100%,fill:codehead,inset:(x:15pt,y:7pt),spacing:0pt)[
+        #text(size:15pt,weight:600,font:mono,fill:codeink)[#lang]
+      ]
+      #block(width:100%,spacing:0pt,inset:(x:15pt,y:13pt))[
+        #set text(size:16.6pt,fill:codeink,font:mono)
+        #set par(leading:0.55em)
+        #layout(area=>{
+          let code = text(rawcode,font:mono,ligatures:false)
+          let w = measure(code,width:auto).width
+          if w > area.width {text(size:(16.6pt * (area.width / w)),code)} else {code}
+        })
+      ]
+    ]
+  } else if a==b and a==15pt {
+    block(width:100%,spacing:22pt)[
+      #grid(columns:(1fr,17pt,1fr),align:horizon,column-gutter:12pt,
+        line(length:100%,stroke:1pt+linecolor),sign(17pt),line(length:100%,stroke:1pt+linecolor))
+    ]
+  } else {it}
+}
+// Sections and prose are still supplied by the service, including its nickname highlights.
+// Keep the original content for unknown report structures.
+#let native-report(body) = scale(x:151%,y:151%,origin:top+left,reflow:true)[
+  #set text(size:12pt,top-edge:0.84em,bottom-edge:-0.13em)
+  #set par(leading:0.72em)
+  #show text: it => context {
+    let fs = text.size
+    if fs >= 8pt and fs < 14pt { text(size:1.1em,it) } else {it}
+  }
+  #show regex("[a-zA-Z0-9_/-]{14,}"): part=>text(cuts(part.text,n:6))
+  #block(width:100%,spacing:0pt)[#body]
+]
+#let clean-items(it)=parts(it).filter(c=>c.func()!=[ ].func() and c.func()!=parbreak)
+#let plain(it)=if it.has("child"){it.child}else{it}
+#let is-stats(row)=row.func()==grid and row.children.len()==4 and row.children.all(cell=>{
+  let box=cell.body
+  box.func()==block and box.has("body") and clean-items(box.body).len()==3
+})
+#let is-activity(it)={
+  if it.func()!=block or not it.has("body"){return false}
+  let items=clean-items(it.body)
+  if items.len()!=5 or items.last().func()!=grid or items.last().children.len()!=24{return false}
+  items.last().children.all(entry=>{
+    let col=entry.body
+    col.func()==stack and col.children.len()==3 and col.children.first().func()==box and col.children.at(1).func()==box and col.children.at(1).body.func()==align and col.children.at(1).body.body.func()==block
+  })
+}
+#let report-head(title,date,row) = {
+  let date=plain(date)
+  let title=text(size:30pt,weight:780,fill:ink,plain(title))
+  block(width:100%,spacing:0pt)[
+    #context {
+      let day=text(size:16pt,weight:550,fill:muted,date)
+      if measure(day).width > 177pt {
+        title; v(8pt); day
+      } else {
+        grid(columns:(1fr,auto),align:horizon,title,day)
+      }
+    }
+    #v(20pt)
+    #grid(columns:(1fr,)*4,column-gutter:7pt,..row.children.map(cell=>{
+      let fields=clean-items(cell.body.body)
+      let val=plain(fields.first())
+      let lab=plain(fields.last())
+      block(width:100%,fill:soft,radius:curv,inset:(x:5pt,y:14pt))[
+        #align(center)[
+          #context {
+            let n=text(size:27pt,weight:750,fill:accentdeep,val)
+            let span=measure(n).width
+            if span > 89pt {text(size:27pt * (89pt/span),weight:750,fill:accentdeep,val)} else {n}
+          }
+          #v(8pt)
+          #text(size:16pt,fill:muted,weight:500,lab)
+        ]
+      ]
+    }))
+  ]
+}
+#let activity(it)={
+  let a=clean-items(it.body)
+  let cols=a.last().children
+  let maxcol=cols.find(c=>c.body.children.at(1).body.body.height==52pt)
+  let peak=if maxcol!=none {plain(maxcol.body.children.first().body)} else {none}
+  let bars=cols.enumerate().map(((i,cell))=>{
+    let pieces=cell.body.children
+    let rect=pieces.at(1).body.body
+    let tall=rect.height * 1.52
+    let key=calc.rem(i,4)==0 or i==23
+    let val=plain(pieces.first().body)
+    let tick=if key {plain(pieces.last())} else {[]}
+    stack(dir:ttb,spacing:5pt,
+      box(width:100%,height:13pt,align(center+horizon,context {
+        let num=text(size:11.2pt,fill:muted,val)
+        let span=measure(num).width
+        if span > 16pt {text(size:11.2pt*(16pt/span),fill:muted,val)} else {num}
+      })),
+      box(height:82pt,width:100%,align(bottom+center,
+        block(width:76%,height:tall,fill:if rect.height>=51pt {accentdeep} else {accent.transparentize(18%)},radius:(top:3pt)))),
+      box(height:15pt,width:100%,align(center,text(size:12pt,fill:muted,tick))))
+  })
+  block(width:100%,above:20pt,below:6pt,inset:(x:1pt,y:5pt))[
+    #grid(columns:(1fr,auto),align:horizon,
+      text(size:20.5pt,weight:680,fill:ink,plain(a.first())),
+      text(size:15pt,fill:muted)[#plain(a.at(2))#if peak!=none [ · #text(weight:650,fill:accentdeep,peak) 条]])
+    #v(11pt)
+    #grid(columns:(1fr,)*24,gutter:0pt,..bars)
+  ]
+}
+#let report-cards(items)={
+  let first=items.position(item=>item.func()!=v)
+  if first!=none {
+    let last=items.rev().position(item=>item.func()!=v)
+    native-report(items.slice(first,items.len()-last).join())
+  }
+}
+#let group-report(doc)={
+  let seq=clean-items(doc)
+  if seq.len() < 5 or not is-stats(seq.at(4)) or not seq.first().has("child") or not seq.at(2).has("child") {
+    return native-report(doc)
+  }
+  report-head(seq.first(),seq.at(2),seq.at(4))
+  let chart=seq.len()>6 and seq.at(5).func()==v and is-activity(seq.at(6))
+  if chart {activity(seq.at(6))}
+  let pending=()
+  for node in seq.slice(if chart {7} else {5}){
+    if node.func()==grid and node.children.len()==3 and node.children.first().body.func()==box {
+      report-cards(pending)
+      pending=()
+      let cells=node.children
+      block(width:100%,above:26pt,below:14pt)[
+        #grid(columns:(24pt,auto,1fr,auto),column-gutter:10pt,align:horizon,
+          sign(23pt),text(size:24.5pt,fill:ink,weight:740,plain(cells.at(1).body)),
+          line(length:100%,stroke:0.85pt+linecolor),text(size:16pt,fill:muted,plain(cells.last().body)))
+      ]
+    } else if node.has("child") and node.child.func()==text and node.child.text.starts-with("分析消耗 ") {
+      report-cards(pending)
+      pending=()
+      block(width:100%,above:18pt,below:0pt,
+        text(size:14pt,fill:muted,node.child.text.replace(regex(" +· *$"),"")))
+    } else {pending.push(node)}
+  }
+  report-cards(pending)
+}
+
+#mast()
+#block(width:100%,spacing:0pt,inset:(x:gutter,top:if small {20pt} else {26pt},bottom:if small {18pt} else {24pt}))[
+  #if report-mode {
+    group-report(doc)
+  } else {
+    show box.where(fill:accentsoft): bx=> {
+      let code=bx.body
+      highlight(fill:accentsoft,radius:3pt,extent:1.6pt,
+        text(font:mono,fill:accentdeep,size:0.89em,if code.has("child") {code.child} else {code}))
+    }
+    show regex("[A-Za-z0-9_/-]{18,}"): part=>text(cuts(part.text,n:6))
+    if flow.len()>0 and parts(doc).all(it=>it.func() in (block,[ ].func(),parbreak)) {
+      for node in flow {handle(node)}
+    } else {doc}
+  }
+]
+#if not report-mode and ft and footer!="" and footer!=brand+"  ·  "+subtitle {
+  block(width:100%,spacing:0pt,inset:(x:gutter,bottom:14pt))[
+    #line(length:100%,stroke:0.85pt+linecolor)
+    #v(12pt)
+    #set text(size:15.5pt,fill:muted,weight:500)
+    #set par(leading:0.4em)
+    #show regex("[A-Za-z0-9_/-]{28,}"): part=>text(cuts(part.text))
+    #if footer.starts-with("回复模型：") {
+      grid(columns:(auto,1fr),column-gutter:10pt,align:(left+horizon,right+horizon),
+        [#box(baseline:12%)[#sign(15pt)]#h(7pt)回复模型],
+        text(weight:550,footer.trim("回复模型：",at:start)))
+    } else {footer}
+  ]
+}

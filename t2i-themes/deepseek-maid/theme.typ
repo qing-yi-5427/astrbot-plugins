@@ -8,9 +8,9 @@
 #let accent = rgb("#0A69D6")
 #let accentdeep = rgb("#0758B7")
 #let accentsoft = rgb("#E3F0FF")
-#let asidebg = rgb("#073990")
-#let asideink = rgb("#F5FBFF")
-#let asideaccent = rgb("#99E8FF")
+#let asidebg = rgb("#E7F4FF")
+#let asideink = rgb("#193E64")
+#let asideaccent = rgb("#0055B8")
 #let quotebg = rgb("#EDF6FF")
 #let quoteink = rgb("#244B77")
 #let quoteline = rgb("#479BF1")
@@ -41,13 +41,12 @@
 #let flow = blocks(doc)
 #let small = not report-mode and flow.len()==1 and flow.first().above==8pt and repr(flow.first().body).len() < 145
 #let cuts(s,n:10)=s.clusters().chunks(n).map(q=>q.join()).join("\u{200b}")
-#let icon-check-dark = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#073990' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
+#let icon-check-dark = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#E7F4FF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
 #let icon-check = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#FCFDFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
 #let icon-divider = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22' width='150' height='22'><path fill='#83E9FF' d='M0 14C25-21 46 35 81 5C54 42 28-10 0 14Z'/><path fill='#fff' d='M32 5C54 10 53 23 89 9C75 26 50 23 32 5Z'/><circle cx='100' cy='6' r='3' fill='#ABEFFF'/><circle cx='109' cy='12' r='2' fill='#9EE2FF'/></svg>")
 #let icon-quotes = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28' width='32' height='28'><path fill='#277BDF' d='M14 1C4 4 0 11 0 18a7.3 7.3 0 1 0 7-7c.7-3.5 3-6 8-8ZM31 1C21 4 17 11 17 18a7.3 7.3 0 1 0 7-7c.7-3.5 3-6 8-8Z'/></svg>")
 #let icon-sign = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#0B66E0' d='M.7 7Q14 4 20 16Q26 4 39.3 7Q40 18 29 22C25 24 24 29 26 33Q14 32 12 23C3 20 1 13 .7 7Z'/><path stroke='#FCFDFF' stroke-width='1.6' stroke-linecap='round' fill='none' d='M6 11q8 1 11 8M34 11q-7 1-10 8'/></svg>")
 #let icon-stamp = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#8DE4FF' d='M.7 7Q14 4 20 16Q26 4 39.3 7Q40 18 29 22C25 24 24 29 26 33Q14 32 12 23C3 20 1 13 .7 7Z'/><path stroke='#031D98' stroke-width='1.6' stroke-linecap='round' fill='none' d='M6 11q8 1 11 8M34 11q-7 1-10 8'/></svg>")
-#let icon-voice = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><g stroke='#99E8FF' stroke-linecap='round' stroke-width='2.7'><path d='M2 9V15M7 5V19M12 2V22M17 7V17M22 10V14'/></g></svg>")
 #let sign(s) = image(icon-sign,format:"svg",width:s)
 #let stamp(s) = image(icon-stamp,format:"svg",width:s)
 
@@ -116,6 +115,22 @@
   }
 }
 // Map the current renderer's structural blocks. Unrecognized nodes pass through.
+// Short comments keep the same type size. A slight change in measure avoids very short final lines.
+#let aside-copy(body) = layout(space => {
+  show text: t=>context {
+    if text.fill==asideaccent and t.text.clusters().len() in (2,3,4,5,6) {box(t)} else {t}
+  }
+  let w=space.width
+  let h=measure(body,width:w).height
+  let compact=measure(text(size:19.6pt,body),width:w).height
+  if h > 25pt and h < 183pt and compact < h - 14pt {
+    text(size:19.6pt,body)
+  } else if h > 30pt and h < 155pt {
+    let widths=if h < 65pt {(0.80,0.87,0.94)} else {(0.87,0.92,0.96)}
+    let fraction=widths.find(q=>measure(body,width:q*w).height<=h + 1pt)
+    if fraction!=none {block(width:w*fraction,spacing:0pt,body)} else {body}
+  } else {body}
+})
 #let handle(it,depth:0,aside:false) = {
   let a = it.above
   let b = it.below
@@ -212,13 +227,12 @@
       }
     } else {content}
     if personal {
-      block(width:100%,spacing:18pt,inset:(x:17pt,y:16pt),fill:asidebg,radius:curv)[
-        #set text(size:20pt,fill:asideink)
+      block(width:100%,above:0pt,below:6pt,outset:(x:gutter),inset:(top:17pt,bottom:30pt),fill:asidebg)[
+        #set text(size:20pt,fill:asideink,weight:450)
         #set par(leading:0.61em)
-        #grid(columns:(18pt,1fr),column-gutter:10pt,[
-          #v(0.5pt)
-          #image(icon-voice,format:"svg",width:18pt)
-        ],body)
+        #if av and stock-name {place(top+left,dx:-gutter,dy:-25pt,image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 11' width='480' height='11'><path fill='#E7F4FF' d='M0 5Q49 12 132 7T246 7Q268 9 307 5T395 6Q438 12 480 2V11H0Z'/><path fill='none' d='M0 4C54 11 94 8 151 5M234 5Q256 10 302 4T369 1' stroke='#F8FCFF' stroke-width='1.2'/></svg>"),format:"svg",width:480pt))}
+        #place(bottom+left,dx:-gutter,dy:30.3pt,image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 25' width='480' height='25'><path d='M0 10C82 25 145 1 233 9S376 26 480 7V25H0Z' fill='#D3EAFC'/><path d='M0 15C99 29 144 4 243 13S383 26 480 11V25H0Z' fill='#FBFDFF'/><path d='M0 18C90 10 160 28 260 20S384 14 480 21V25H0Z' fill='#FCFDFF'/><path d='M0 9C60 22 101 10 153 9' stroke='#fff' stroke-width='1.25' fill='none'/><path fill='none' d='M344 16Q397 21 469 7' stroke='#fff' stroke-width='1.4'/></svg>"),format:"svg",width:480pt))
+        #grid(columns:(24pt,1fr),column-gutter:10pt,[#v(1.3pt)#image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 25' width='34' height='25'><path d='M1 10C12 -6 18 20 32 5C23 24 10 3 1 10Z' fill='#1473DF'/><path d='M0 17C12 3 20 29 34 12C26 32 10 11 0 17Z' fill='#159ABC'/><circle cx='26' cy='3' r='2.15' fill='#2480E0'/><circle cx='19' cy='1.9' r='1.23' fill='#34BAD3'/></svg>"),format:"svg",width:24pt)],aside-copy(body))
       ]
     } else {
       pull(body,depth>0)
@@ -372,8 +386,9 @@
   report-cards(pending)
 }
 
+#let intro = (not report-mode and flow.len()>0 and flow.first().body.func()==block and flow.first().body.has("fill") and flow.first().body.fill==asidebg)
 #mast()
-#block(width:100%,spacing:0pt,inset:(x:gutter,top:if small {20pt} else {26pt},bottom:if small {18pt} else {24pt}))[
+#block(width:100%,spacing:0pt,inset:(x:gutter,top:if intro {0pt} else if small {20pt} else {26pt},bottom:if small {18pt} else {24pt}))[
   #if report-mode {
     group-report(doc)
   } else {

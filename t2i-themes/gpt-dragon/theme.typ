@@ -8,9 +8,9 @@
 #let accent = rgb("#7750CB")
 #let accentdeep = rgb("#5D3AB3")
 #let accentsoft = rgb("#EDE5FF")
-#let asidebg = rgb("#3C2B73")
-#let asideink = rgb("#F7F2FF")
-#let asideaccent = rgb("#DCC3FF")
+#let asidebg = rgb("#F0EAFE")
+#let asideink = rgb("#422C70")
+#let asideaccent = rgb("#6631BD")
 #let quotebg = rgb("#F2EFFF")
 #let quoteink = rgb("#4F4080")
 #let quoteline = rgb("#A292DC")
@@ -41,13 +41,12 @@
 #let flow = blocks(doc)
 #let small = not report-mode and flow.len()==1 and flow.first().above==8pt and repr(flow.first().body).len() < 145
 #let cuts(s,n:10)=s.clusters().chunks(n).map(q=>q.join()).join("\u{200b}")
-#let icon-check-dark = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#3C2B73' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
+#let icon-check-dark = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#F0EAFE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
 #let icon-check = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path stroke='#FCFBFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none' d='m4.2 10.2 3.8 3.9 7.9-8.4'/></svg>")
 #let icon-divider = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22' width='150' height='22'><g stroke='#8060B1' stroke-width='1.2' fill='none'><path d='M2 11H46L55 17H67L75 4 83 17H95L104 11H148M38 8H49L57 14H62M88 14H93L101 8H111'/></g><path fill='#7B58AB' d='M65 11 75 1 85 11 75 21ZM55 9H62L58 5ZM88 9H95L92 5Z'/></svg>")
 #let icon-fold = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='20' height='20'><path fill='#D2C6FC' d='M0 0H20V20Z'/><path fill='#917BD6' d='M10 0H20V10Z'/></svg>")
 #let icon-sign = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#7956C4' d='M20 0 37 9 35 25 20 40 5 25 3 9Z'/><path fill='#FCFBFF' d='m20 4 12 7-12 5Zm13 10-2 9-11 12V20ZM8 11l9 8L9 23Z'/></svg>")
 #let icon-stamp = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><path fill='#8055C4' d='M20 0 37 9 35 25 20 40 5 25 3 9Z'/><path fill='#EEE9FB' d='m20 4 12 7-12 5Zm13 10-2 9-11 12V20ZM8 11l9 8L9 23Z'/></svg>")
-#let icon-voice = bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24'><g stroke='#DCC3FF' stroke-linecap='round' stroke-width='2.7'><path d='M2 9V15M7 5V19M12 2V22M17 7V17M22 10V14'/></g></svg>")
 #let sign(s) = image(icon-sign,format:"svg",width:s)
 #let stamp(s) = image(icon-stamp,format:"svg",width:s)
 
@@ -117,6 +116,22 @@
   }
 }
 // Map the current renderer's structural blocks. Unrecognized nodes pass through.
+// Short comments keep the same type size. A slight change in measure avoids very short final lines.
+#let aside-copy(body) = layout(space => {
+  show text: t=>context {
+    if text.fill==asideaccent and t.text.clusters().len() in (2,3,4,5,6) {box(t)} else {t}
+  }
+  let w=space.width
+  let h=measure(body,width:w).height
+  let compact=measure(text(size:19.6pt,body),width:w).height
+  if h > 25pt and h < 183pt and compact < h - 14pt {
+    text(size:19.6pt,body)
+  } else if h > 30pt and h < 155pt {
+    let widths=if h < 65pt {(0.80,0.87,0.94)} else {(0.87,0.92,0.96)}
+    let fraction=widths.find(q=>measure(body,width:q*w).height<=h + 1pt)
+    if fraction!=none {block(width:w*fraction,spacing:0pt,body)} else {body}
+  } else {body}
+})
 #let handle(it,depth:0,aside:false) = {
   let a = it.above
   let b = it.below
@@ -213,13 +228,12 @@
       }
     } else {content}
     if personal {
-      block(width:100%,spacing:18pt,inset:(x:17pt,y:16pt),fill:asidebg,radius:curv)[
-        #set text(size:20pt,fill:asideink)
+      block(width:100%,above:0pt,below:6pt,outset:(x:gutter),inset:(top:17pt,bottom:30pt),fill:asidebg)[
+        #set text(size:20pt,fill:asideink,weight:450)
         #set par(leading:0.61em)
-        #grid(columns:(18pt,1fr),column-gutter:10pt,[
-          #v(0.5pt)
-          #image(icon-voice,format:"svg",width:18pt)
-        ],body)
+        #if av and stock-name {place(top+left,dx:-gutter,dy:-25pt,image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 11' width='480' height='11'><path d='M0 6H145L208 2L283 8L369 3L403 8L480 0V11H0Z' fill='#D6C6F9'/><path d='M0 4L88 8L191 5L261 10L380 5L422 9L480 4V11H0Z' fill='#FCF8FF'/><path d='M0 5L87 10L191 6L261 11L380 6L422 10L480 5V11H0Z' fill='#F0EAFE'/></svg>"),format:"svg",width:480pt))}
+        #place(bottom+left,dx:-gutter,dy:30.3pt,image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 25' width='480' height='25'><path d='M0 4L82 14L180 11L242 14L315 10L366 13L438 2L480 9V25H0Z' fill='#DED2FA'/><path d='M0 9L64 8L98 16L215 7L279 16L385 11L469 5L480 10V25H0Z' fill='#E4DEFF'/><path d='M0 5L68 16L30 18ZM278 14L394 7L349 21ZM412 8L480 2L480 15Z' fill='#D4E3FF'/><path d='M0 16L94 10L76 21ZM368 15L435 8L405 19ZM452 11L480 2L480 18Z' fill='#C8B2F4'/><path d='M0 17L82 15L129 16L213 9L300 15L392 14L480 10V25H0Z' fill='#F9F6FF'/><path d='M0 18L67 16L121 18L209 13L279 20L397 14L419 19L480 12V25H0Z' fill='#FCFBFF'/><path d='M0 5L94 17L182 10L244 16L324 13L366 16L480 4' stroke='#FFFFFE' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-linejoin='round' /><path d='M391 5.3l5.7 5.7 -5.7 5.7 -5.7 -5.7Z' fill='#AB8BEB'/><path d='M402 7.4l2.6 2.6 -2.6 2.6 -2.6 -2.6Z' fill='#885DC9'/><path d='M381.5 10.35l1.65 1.65 -1.65 1.65 -1.65 -1.65Z' fill='#AF9BDE'/></svg>"),format:"svg",width:480pt))
+        #grid(columns:(24pt,1fr),column-gutter:10pt,[#v(-1.2pt)#image(bytes("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 30' width='32' height='30'><path d='M16 0L30 5L28 17Q26 23 16 30Q6 23 4 17L2 5Z' fill='#7145BA'/><path d='M16 0V30Q26 23 28 17L30 5Z' fill='#A67AE7'/><path d='M16 4L26 8L16 14L6 8Z' fill='#F3EAFF'/><path d='M18 16L26 11Q26 19 18 24Z' fill='#DBE5FF'/><path d='M14 16L6 11Q6 19 14 24Z' fill='#BCA6FF'/></svg>"),format:"svg",width:24pt)],aside-copy(body))
       ]
     } else {
       pull(body,depth>0)
@@ -373,8 +387,9 @@
   report-cards(pending)
 }
 
+#let intro = (not report-mode and flow.len()>0 and flow.first().body.func()==block and flow.first().body.has("fill") and flow.first().body.fill==asidebg)
 #mast()
-#block(width:100%,spacing:0pt,inset:(x:gutter,top:if small {20pt} else {26pt},bottom:if small {18pt} else {24pt}))[
+#block(width:100%,spacing:0pt,inset:(x:gutter,top:if intro {0pt} else if small {20pt} else {26pt},bottom:if small {18pt} else {24pt}))[
   #if report-mode {
     group-report(doc)
   } else {
